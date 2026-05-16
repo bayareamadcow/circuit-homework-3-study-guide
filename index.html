@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Circuit Homework 3 Study Studio | 电路与数字逻辑学习页</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Digital Logic / Circuits 学习辅助页</p>
+        <h1>Homework 3 Study Studio</h1>
+        <p class="hero-text">
+          这版延续了 homework-4 的学习结构，但内容换成了 16-bit number representation、K-map、
+          don't-care simplification 和 XOR parity。目标不是直接丢答案，而是帮你看懂每题到底在考什么、
+          先抓哪一步、怎么自查。
+        </p>
+      </div>
+
+      <div class="hero-actions">
+        <button id="focusNextBtn" class="primary-btn" type="button">跳到下一题还没掌握的题</button>
+        <button id="resetProgressBtn" class="ghost-btn" type="button">重置进度</button>
+      </div>
+    </header>
+
+    <section class="stats-grid" aria-label="学习进度">
+      <article class="stat-card">
+        <span class="stat-label">题目数</span>
+        <strong id="problemCount" class="stat-value">0</strong>
+        <span class="stat-note">这份作业里你现在能复习的核心题</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">已开始</span>
+        <strong id="attemptedCount" class="stat-value">0</strong>
+        <span class="stat-note">你已经动手推过或选过的题</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">需复习</span>
+        <strong id="reviewCount" class="stat-value">0</strong>
+        <span class="stat-note">建议隔一会再回头做一遍</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">有把握</span>
+        <strong id="confidentCount" class="stat-value">0</strong>
+        <span class="stat-note">你已经比较顺手的题</span>
+      </article>
+    </section>
+
+    <section class="topic-strip" aria-label="题型筛选">
+      <div id="topicFilters" class="topic-filters"></div>
+    </section>
+
+    <main class="workspace">
+      <aside class="sidebar">
+        <div class="panel">
+          <div class="panel-heading">
+            <h2>题目列表</h2>
+            <p>先选题，再看中文抓手、步骤提示和自查点，不用一上来就盯着选项。</p>
+          </div>
+          <div id="problemList" class="problem-list" role="list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h2>推荐顺序</h2>
+            <p>如果你想按最稳的路线走，可以照这个顺序推进。</p>
+          </div>
+          <ol class="route-list">
+            <li>先做 Q1.x，把正数、负数的三种表示法区分干净。</li>
+            <li>接着做 Q2，练最基础的 minterm -> K-map -> minimum SOP。</li>
+            <li>再做 Q3，重点看 don't-care 怎样帮你扩大 grouping。</li>
+            <li>最后做 Q4.1 和 Q4.2，把 parity 和 XOR 串起来。</li>
+          </ol>
+        </div>
+      </aside>
+
+      <section class="study-column">
+        <article class="panel current-problem">
+          <div class="panel-heading">
+            <h2 id="problemTitle">选择一道题</h2>
+            <p id="problemMeta">这里会显示这道题的学习引导。</p>
+          </div>
+
+          <div class="badge-row">
+            <span id="topicBadge" class="badge">题型</span>
+            <span id="sectionBadge" class="badge badge-quiet">题号</span>
+          </div>
+
+          <section class="content-block">
+            <h3>题目原文</h3>
+            <p id="problemPromptZh" class="prompt-zh"></p>
+            <p id="problemPrompt"></p>
+          </section>
+
+          <section class="content-grid">
+            <article class="content-block">
+              <h3>中文理解</h3>
+              <p id="problemBridge"></p>
+            </article>
+            <article class="content-block">
+              <h3>中文抓手</h3>
+              <ul id="zhQuickList" class="clean-list"></ul>
+            </article>
+          </section>
+
+          <section class="content-grid">
+            <article class="content-block">
+              <h3>读题先抓什么</h3>
+              <ul id="extractList" class="clean-list"></ul>
+            </article>
+            <article class="content-block">
+              <h3>核心思路</h3>
+              <p id="conceptText"></p>
+              <ul id="formulaList" class="clean-list formula-list"></ul>
+            </article>
+          </section>
+
+          <section class="content-block">
+            <h3>解题步骤</h3>
+            <ol id="planList" class="number-list"></ol>
+          </section>
+
+          <section class="content-block">
+            <div class="block-header">
+              <h3>分层提示</h3>
+              <button id="hintBtn" class="ghost-btn small-btn" type="button">显示下一条提示</button>
+            </div>
+            <div id="hintList" class="hint-stack"></div>
+          </section>
+
+          <section class="content-grid">
+            <article class="content-block">
+              <h3>自查问题</h3>
+              <ul id="selfCheckList" class="clean-list"></ul>
+            </article>
+            <article class="content-block">
+              <h3>常错点</h3>
+              <ul id="pitfallList" class="clean-list"></ul>
+            </article>
+          </section>
+
+          <section class="content-grid">
+            <article class="content-block">
+              <h3>进度标记</h3>
+              <div class="flag-row">
+                <button id="attemptedBtn" class="flag-btn" type="button">标记为已开始</button>
+                <button id="reviewBtn" class="flag-btn" type="button">标记为需复习</button>
+                <button id="confidentBtn" class="flag-btn" type="button">标记为有把握</button>
+              </div>
+            </article>
+            <article class="content-block">
+              <h3>学习笔记</h3>
+              <textarea id="notesBox" class="notes-box" rows="8" placeholder="写下你想记住的规则、错因，或者之后回看时要提醒自己的点。"></textarea>
+            </article>
+          </section>
+        </article>
+
+        <article class="panel cheat-sheet-panel">
+          <div class="panel-heading">
+            <h2>主题速查</h2>
+            <p>把这份作业背后的小规则放在一页里，做题时不用来回切。</p>
+          </div>
+          <div id="topicCards" class="topic-cards"></div>
+        </article>
+      </section>
+
+      <aside class="reference-column">
+        <article class="panel reference-panel">
+          <div class="panel-heading">
+            <h2>当前题参考板</h2>
+            <p>右边不放 PDF，改成更适合这份数字逻辑作业的 quick reference。</p>
+          </div>
+
+          <div class="reference-frame">
+            <div class="reference-summary-card">
+              <div class="badge-row">
+                <span id="referenceBadge" class="badge">当前方法</span>
+                <span id="referenceSection" class="badge badge-quiet">Section</span>
+              </div>
+              <h3 id="referenceTitle">选一道题开始</h3>
+              <p id="referenceSummary"></p>
+            </div>
+
+            <div class="content-block reference-checklist-block">
+              <h3>这题先做哪三件事</h3>
+              <ul id="referenceChecklist" class="clean-list"></ul>
+            </div>
+
+            <div class="content-block reference-checklist-block">
+              <h3>固定规则</h3>
+              <div id="referenceCards" class="reference-cards"></div>
+            </div>
+          </div>
+        </article>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
